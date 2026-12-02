@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.jasminschmidtke.de/sitemap.xml
+Sitemap: https://jasminschmidtke.de/sitemap.xml

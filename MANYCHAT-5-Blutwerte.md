@@ -103,7 +103,7 @@ Das Fenster öffnet sich erst, wenn die Person **auf eine Quick Reply oder einen
 > Perfekt 💛
 > Trag dich kurz ein, dann kannst du die Übersicht direkt herunterladen. Dauert keine Minute.
 
-Button: **„Übersicht holen"** → Aktion *Open website* → `https://www.jasminschmidtke.de/5-blutwerte`
+Button: **„Übersicht holen"** → Aktion *Open website* → `https://jasminschmidtke.de/5-blutwerte`
 
 Hier ist „Open website" völlig in Ordnung, weil das Opt-in durch den Klick auf den ersten Button schon passiert ist.
 

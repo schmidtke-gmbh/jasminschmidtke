@@ -13,7 +13,7 @@ DESCRIPTION:Kostenloses Live-Webinar mit Heilpraktikerin Jasmin Schmidtke
  . Deinen persönlichen Zugangslink bekommst du per E-Mail. Der Live-Raum 
  öffnet sich im Browser. Nur live\, ohne Aufzeichnung.
 LOCATION:Online (Zugangslink per E-Mail)
-URL:https://www.jasminschmidtke.de/webinar
+URL:https://jasminschmidtke.de/webinar
 BEGIN:VALARM
 TRIGGER:-PT30M
 ACTION:DISPLAY
