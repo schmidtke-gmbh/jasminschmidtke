@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meine 12 Blutwerte ab 40 | Jasmin Schmidtke</title>
+<meta name="description" content="Jasmin Schmidtke erklärt die zwölf Blutwerte aus ihrem Reel. Mit vier Fragen für deinen Arzttermin und Platz für eigene Notizen. Kostenlos als PDF.">
+<meta name="robots" content="noindex,follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#fcf9f5">
+<meta property="og:title" content="Meine 12 Blutwerte ab 40 | Jasmin Schmidtke">
+<meta property="og:description" content="Jasmin Schmidtke erklärt die zwölf Blutwerte aus ihrem Reel. Mit vier Fragen für deinen Arzttermin und Platz für eigene Notizen. Kostenlos als PDF.">
+<meta property="og:image" content="https://jasminschmidtke.de/leitfaden/vorschau.jpg">
+<meta property="og:image:alt" content="Jasmin Schmidtke und der Leitfaden Meine 12 Blutwerte ab 40">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<link rel="canonical" href="https://jasminschmidtke.de/12-blutwerte">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/leitfaden/playfair.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/leitfaden/poppins.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/leitfaden/seite.css">
+</head>
+<body class="start">
+<div class="fenster" aria-hidden="true"></div>
+<header><div class="brand"><svg viewBox="0 0 200 200" stroke="currentColor" fill="none" aria-hidden="true"><circle cx="100" cy="100" r="82" stroke-width="10"/><path stroke-width="7" stroke-linecap="round" d="M18 100C45 118 65 118 100 95C135 72 155 72 182 100"/></svg><span>Jasmin<br>Schmidtke</span></div><div class="job">Heilpraktikerin<br>für Frauen ab 40</div></header>
+<main>
+<figure><div class="book"><img src="/leitfaden/titel.jpg" fetchpriority="high" alt="Jasmin Schmidtke auf dem Titel ihres Leitfadens Meine 12 Blutwerte ab 40" width="1050" height="1620"></div></figure>
+<div class="title">
+<p class="eyebrow">Gratis-PDF <span>·</span> 8 Seiten</p>
+<h1>Meine 12 <em>Blutwerte ab 40</em></h1>
+</div>
+<div class="body">
+<p class="lead">Müde trotz „normaler“ Blutwerte? Hier erkläre ich die zwölf Werte aus meinem Reel und gebe dir vier Fragen für deinen Arzttermin mit.</p>
+<p class="guide">Trag dich ein und lade das PDF sofort herunter.</p><form name="12-blutwerte-freebie" method="POST" action="/12-blutwerte-danke" data-netlify="true" netlify-honeypot="bot-field" id="anfrage">
+<input type="hidden" name="form-name" value="12-blutwerte-freebie">
+<p hidden><label>Leer lassen <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<input type="hidden" name="quelle" value="direkt">
+<div class="field"><label for="vorname">Vorname</label>
+<input id="vorname" name="vorname" type="text" placeholder="Dein Vorname" autocomplete="given-name" maxlength="70" pattern=".*&#92;S.*" title="Bitte gib deinen Vornamen ein." required></div>
+<div class="field"><label for="email">E-Mail-Adresse</label>
+<input id="email" name="email" type="email" inputmode="email" placeholder="dein.name@beispiel.de" required maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="email" pattern=".+@.+[.].+" title="Bitte gib eine vollständige E-Mail-Adresse ein."></div>
+<label class="consent"><input type="checkbox" name="newsletter_wunsch" value="ja"><span>Ich möchte Jasmins Newsletter mit Tipps für Frauen ab 40 und Infos zur Masterclass. <span class="optional">Freiwillig, jederzeit abmeldbar.</span></span></label>
+<button class="button" type="submit">Kostenlos zum PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+<p class="notice">Deine Angaben werden bei Netlify gespeichert. <a href="/datenschutz#blutwerte-pdf" target="_blank" rel="noopener">Datenschutz</a></p>
+</form>
+<script>
+(() => {
+ const form=document.getElementById('anfrage');
+ const params=new URLSearchParams(location.search);
+ const source=(params.get('utm_source')||'').toLowerCase();
+ if(['manychat','instagram','facebook','youtube','newsletter','podcast','website'].includes(source)) form.elements.quelle.value=source;
+ const btn=form.querySelector('button');
+ form.addEventListener('submit',e=>{
+   if(btn.disabled){e.preventDefault();return;}
+   btn.disabled=true;btn.setAttribute('aria-busy','true');
+ });
+ window.addEventListener('pageshow',()=>{btn.disabled=false;btn.removeAttribute('aria-busy')});
+})();
+</script>
+</div>
+</main>
+<footer><span>© Jasmin Schmidtke</span><nav aria-label="Rechtliches"><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></nav></footer>
+</body></html>
