@@ -1449,10 +1449,58 @@
         document.querySelectorAll('.raten-txt').forEach(function (el) { el.textContent = ' ' + CONFIG.raten + '.'; el.hidden = false; });
       }
 
-      /* Kaufen-Buttons zu CopeCart */
+      /* Nur das Kanalkürzel an CopeCart geben. Keine Rohparameter,
+         Klick-IDs oder personenbezogenen Angaben speichern oder weiterreichen. */
+      function kaufQuelle() {
+        const params = new URLSearchParams(window.location.search);
+        const utm = key => (params.get('utm_' + key) || '').trim().toLowerCase().replace(/[- ]/g, '_');
+        const quelle = utm('source');
+        const medium = utm('medium');
+        const inhalt = utm('content');
+        const meta = ['ig', 'instagram', 'fb', 'facebook', 'meta'].includes(quelle);
+        if (['meta_ads', 'facebook_ads', 'instagram_ads', 'fb_ads', 'ig_ads'].includes(quelle) ||
+            (meta && ['paid', 'paid_social', 'paidsocial', 'ad', 'ads', 'cpc', 'cpm', 'ppc'].includes(medium))) return 'meta_ads';
+
+        if (['instagram', 'ig', 'manychat'].includes(quelle)) {
+          // Aktuelle Story- und ManyChat-Links sowie Schmidtke Link und frühere Bio-Links.
+          const platz = [medium, inhalt];
+          if (platz.some(p => /^(?:ig_)?stor(?:y|ies)(?:_|$)/.test(p))) return 'ig_story';
+          if (platz.some(p => /^(?:ig_)?reels?(?:_|$)/.test(p))) return 'ig_reel';
+          if (platz.some(p => ['bio', 'ig_bio', 'linkinbio', 'link_in_bio', 'linktree'].includes(p))) return 'ig_bio';
+          return quelle === 'manychat' ? 'unbekannt' : 'instagram';
+        }
+        if (['ig_story', 'ig_reel', 'ig_bio'].includes(quelle)) return quelle;
+        if (['facebook', 'fb'].includes(quelle)) return 'facebook';
+        if (['youtube', 'yt'].includes(quelle)) return 'youtube';
+        if (['newsletter', 'email', 'e_mail', 'activecampaign'].includes(quelle) ||
+            ['newsletter', 'email', 'e_mail'].includes(medium)) return 'newsletter';
+        if (['google', 'google_ads'].includes(quelle)) return 'google';
+        if (['website', 'jasminschmidtke', '12_blutwerte', 'umfrage'].includes(quelle)) return 'website';
+        if (quelle || medium || inhalt || utm('campaign') || utm('term') || !document.referrer) return 'unbekannt';
+
+        const host = new URL(document.referrer).hostname;
+        const von = domain => host === domain || host.endsWith('.' + domain);
+        if (von('instagram.com')) return 'instagram';
+        if (von('facebook.com')) return 'facebook';
+        if (von('youtube.com') || von('youtu.be')) return 'youtube';
+        if (['google.de', 'google.com', 'google.at', 'google.ch'].some(von)) return 'google';
+        if (von('jasminschmidtke.de')) return 'website';
+        return 'unbekannt';
+      }
+
+      /* Der ursprüngliche Kaufweg funktioniert auch ohne JavaScript oder bei Fehlern. */
       var link = CONFIG.checkout;
+      if (link) {
+        try {
+          const ziel = new URL(link);
+          if (ziel.origin === 'https://copecart.com') {
+            ziel.searchParams.set('metadata', kaufQuelle());
+            link = ziel.href;
+          }
+        } catch (_) { /* Kauf auch ohne Quellenangabe ermöglichen. */ }
+      }
       document.querySelectorAll('.js-buy').forEach(function (a) {
-        if (link) { a.setAttribute('href', link); a.removeAttribute('target'); }
+        if (link) { a.setAttribute('href', link); a.setAttribute('referrerpolicy', 'origin'); a.removeAttribute('target'); }
         else { a.setAttribute('href', '#angebot'); }
       });
       var devNote = document.getElementById('devNote');
